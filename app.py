@@ -70,18 +70,3 @@ with st.form(key="formularz_operacji", clear_on_submit=False):
     )
     
     przycisk_zatwierdz = st.form_submit_button("Zatwierdź i Zastosuj")
-
-# KROK 3: Obsługa wysłania formularza i walidacja danych
-if przycisk_zatwierdz:
-    if not nazwa_towaru.strip():
-        st.error("⚠️ Błąd: Nazwa towaru nie może pozostać pusta!")
-    else:
-        try:
-            nazwa_wyczyszczona = nazwa_towaru.strip()
-            if rodzaj_operacji == "Przyjęcie":
-                st.session_state["towary"] = przyjecie(st.session_state["towary"], nazwa_wyczyszczona, ilosc_towaru)
-                st.success(f"💖 Pomyślnie przyjęto do magazynu: {ilosc_towaru} szt. towaru '{nazwa_wyczyszczona}'.")
-            
-            elif rodzaj_operacji == "Wydanie":
-                st.session_state["towary"] = wydanie(st.session_state["towary"], nazwa_wyczyszczona, ilosc_towaru)
-                st.success(f
