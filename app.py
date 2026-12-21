@@ -1,7 +1,3 @@
-# ==================== PLIK: magazyn.py ====================
-# Ten plik zawiera wyłącznie logiczną część naszej aplikacji magazynowej.
-# Działa na strukturach danych pandas.DataFrame i nie korzysta ze Streamlit.
-
 import random
 import pandas as pd
 
